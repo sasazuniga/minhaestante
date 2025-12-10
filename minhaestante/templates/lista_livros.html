@@ -1,0 +1,11 @@
+{% extends 'mestre.html' %}
+{% block conteudo %}
+<a href="{% url 'postar' %}"><button class="btn btn-primary">Criar Post</button></a>
+{% for post in posts %}
+<div class="post">
+<div class="autor">{{ post.autor }}</div>
+<div class="imagem"><img src="/media/{{ post.imagem }}" alt=""></div>
+<div class="mensagem">{{ post.mensagem }}</div>
+</div>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,35 @@
+<!-- listar.html -->
+{% extends "mestre.html" %}
+
+{% block conteudo %}
+<h2>Lista de Postagens</h2>
+
+<!-- Tabela para exibir os livros/postagens -->
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Título</th>
+            <th>Postagem</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for livro in livros %}
+        <tr>
+            <td>{{ livro.titulo }}</td>
+            <td>{{ livro.autor }}...</td> <!-- Exibe os primeiros 100 caracteres da postagem -->
+            <td>
+                <!-- Link para editar a postagem -->
+                <a href="{% url 'atualizar' livro.id %}" class="btn btn-warning">Editar</a>
+
+                <a href="{% url 'apagar_livro' livro.id %}" class="btn btn-danger" onclick="return confirm('Você tem certeza que deseja excluir este livro?')">Excluir</a>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3">Nenhum livro encontrado.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
